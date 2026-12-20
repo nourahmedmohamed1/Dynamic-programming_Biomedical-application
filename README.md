@@ -38,6 +38,51 @@ pip install -r requirements.txt
 python main.py
 ```
 
+**3. Run from the terminal (optional)**
+```bash
+python main.py --test
+```
+
+---
+
+## How the Algorithm Works
+
+The solver builds a **2D table** `DP[c][k]` where each cell stores the highest nutrition score possible within `c` calories and `k` carbs.
+
+- **Base case:** `DP[c][k] = 0` for all `0 ≤ c ≤ C` and `0 ≤ k ≤ K`.
+- **Recurrence (reading from `DP_prev`, a copy before meal `i`):**
+  ```text
+  If c < c_i or k < k_i:
+      DP[c][k] = DP_prev[c][k]
+  Else:
+      DP[c][k] = max(DP_prev[c][k], DP_prev[c - c_i][k - k_i] + v_i)
+  ```
+- **Backtracking:** A boolean grid `choice[i, c, k]` marks `True` whenever taking meal `i` beats skipping it. Starting from `(C, K)` and walking backward from meal `n - 1` to `0` recovers the exact selected meals.
+
+### Complexity
+
+| Metric | Complexity | Note |
+| :--- | :---: | :--- |
+| **Time** | `O(n · C · K)` | Backtracking alone takes `O(n)` |
+| **Space** | `O(n · C · K)` | `O(C · K)` for the DP score table without backtracking |
+
+---
+
+## Sample Meal Dataset
+
+Default daily limits: **`1200 kcal`** calories · **`110 g`** carbs.
+
+| Meal | Calories (kcal) | Carbs (g) | Nutrition Score |
+| :--- | :---: | :---: | :---: |
+| Grilled Salmon | 360 | 5 | 92.0 |
+| Quinoa Salad | 280 | 38 | 76.0 |
+| Greek Yogurt | 150 | 12 | 64.0 |
+| Chicken Breast | 310 | 4 | 85.0 |
+| Lentil Soup | 230 | 34 | 72.0 |
+| Oatmeal & Berries | 290 | 46 | 68.0 |
+| Avocado Egg Toast | 340 | 26 | 79.0 |
+| Steamed Broccoli | 90 | 14 | 54.0 |
+
 ---
 
 ## Inside the App
