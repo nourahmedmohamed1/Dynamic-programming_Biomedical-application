@@ -1,26 +1,93 @@
-# SBEG 207 — Dynamic Programming in Biomedical Applications
+<div align="center">
 
-**Biomedical Problem:** Diabetic Daily Meal Nutrition Optimization (2D 0/1 Knapsack).  
-Given a list of meals with calorie, carbohydrate, and clinical nutrition values, the solver finds the subset of meals that maximizes total nutrition score without exceeding daily calorie (`C`) and carbohydrate (`K`) limits.
+# 🥗 Diabetic Meal Planner
 
-## Project Structure
+**Daily meal optimization using 2D Dynamic Programming**
 
-- `input_handler.py` — Input validation and sample meal dataset (Member 1)
-- `dp_solver.py` — Bottom-up 2D DP table, backtracking, and Big-O metrics (Members 2 & 3)
-- `experiments.py` — Automated test suite and parameter benchmarking (Member 4)
-- `visualizer.py` — DP heatmap with optimal path and comparison charts (Member 5)
-- `gui_app.py` — Minimal Tkinter GUI integrating all modules (Member 6)
-- `main.py` — Application entry point (Member 6)
+*SBEG 207 — Dynamic Programming in Biomedical Applications*
 
-## Setup & Execution
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/NumPy-2D%20DP-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy" />
+  <img src="https://img.shields.io/badge/Matplotlib-Visuals-11557C?style=flat-square" alt="Matplotlib" />
+</p>
 
+<img src="figures/dp_heatmap.png" alt="2D DP Heatmap and Optimal Path" width="75%" />
+
+</div>
+
+---
+
+## About the Project
+
+People with diabetes need to stay under two daily limits at the same time: **calories (`C`)** and **carbohydrates (`K`)**, while still getting the best nutrition possible.
+
+This app models meal planning as a **2D 0/1 Knapsack** problem and solves it with bottom-up **Dynamic Programming**. You set your menu and limits, and it finds the exact best combination of meals in milliseconds.
+
+---
+
+## How to Run
+
+**1. Install dependencies**
 ```bash
 pip install -r requirements.txt
+```
+
+**2. Run the app**
+```bash
 python main.py
 ```
 
-To run the automated test suite and benchmarks from the command line:
+---
 
-```bash
-python main.py --test
+## Inside the App
+
+- Start with the built-in 8 diabetic-friendly meals, or add and remove your own.
+- Drag the sliders to set your daily **Max Calories** and **Max Carbs**.
+- Click **Solve** to see the selected meals, total score, and the 2D DP heatmap with the optimal path.
+- Click **Benchmark** to compare scores and runtime across different calorie limits.
+
+---
+
+## Visual Preview
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="figures/meal_comparison.png" alt="Selected vs Skipped Meals" width="100%" /><br/>
+      <sub><b>Selected (green) vs. Skipped (gray)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="figures/tight_carb_heatmap.png" alt="Tight Carb Heatmap" width="100%" /><br/>
+      <sub><b>Tight Carb Limit (25 g)</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="figures/benchmark_plot.png" alt="Score and Runtime Benchmark" width="85%" /><br/>
+      <sub><b>Score &amp; Runtime vs. Calorie Limit</b></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Project Files
+
+```text
+├── main.py            # Starts the app
+├── gui_app.py         # Tkinter interface and live plots
+├── dp_solver.py       # 2D DP table, backtracking & complexity
+├── input_handler.py   # Input validation + sample meals
+├── experiments.py     # Automated checks & benchmarks
+├── visualizer.py      # Heatmaps & comparison charts
+├── backtracking.py    # Standalone 1D backtracking reference
+├── requirements.txt   # Required Python packages
+└── figures/           # Charts shown above
 ```
+
+---
+
+<div align="center">
+  <sub>SBEG 207 · Department of Systems &amp; Biomedical Engineering</sub>
+</div>
